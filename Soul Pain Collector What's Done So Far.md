@@ -1,10 +1,10 @@
 # Soul Pain Collector: What's Done So Far
 
-Dec 5, 2026 · @AD
+Updated Dec 5, 2026 · @AD
 
 ## At a glance
 
-Soul Pain Collector has a design doc, five beginner guides, a full set of pixel-art hero animations, and a first 2.5D test level running in your Unreal project. You can press Play in **L\_World25D** and walk the hero around a crystal world. There is no combat yet: no enemies, bullets or spawner exist in the SoulPainCollector project.
+Soul Pain Collector has a design doc, five beginner guides, a full set of pixel-art hero animations, and a first playable 2.5D combat loop in your Unreal project. Press Play in **L\_World25D**: the hero auto-shoots the nearest enemy, crystal and shard enemies come in waves and path around obstacles and up ramps to reach him, and there's a health bar and wave counter. It has been played up to wave 4 in a test run.
 
 The game itself: a 2.5D pixel-art mobile shooter for iPhone and Android, "Pokemon meets Diablo" (top-down overworld plus hordes of cosmic enemies). One hero, guns only, a Ship Designer, and a story about heartbreak and violence. The goal is a full app store release.
 
@@ -20,6 +20,8 @@ The game itself: a 2.5D pixel-art mobile shooter for iPhone and Android, "Pokemo
 | Sprite scale | 1 pixel = 1 Unreal unit (1 cm); pivot at Bottom Center (the feet) | Keeps every sprite the same size and on the ground |
 | Card angle | Cards stand **upright** (Roll 0, Pitch 0, Yaw 90, World rotation) and are stretched **1.414x** taller (Scale Z) | The earlier tilt (X -45, Z 90) made the hero sink into walls and blocks behind him. Upright plus 1.414x looks the same from the camera without clipping |
 | Platforms and price | iPhone and Android; paid up front plus paid cosmetics | Your choice from the design talk |
+| Enemy movement | Unreal's **navmesh** (Recast/Detour) with crowd avoidance, re-pathing every 0.25 s | Enemies must follow the hero up ramps and around trees, rocks and walls instead of walking in a straight line |
+| Shoot animations | Separate shoot flipbooks (idle, walk, run × 4 directions) swapped in while firing, pivot at the feet like the others | The hero keeps moving and facing correctly while shooting |
 
 ## Guides and docs written
 
@@ -57,27 +59,46 @@ This was set up directly in **SoulPainCollector** on your PC (`Documents\Solo Mo
 - **Camera.** The hero's camera is orthographic and looks down at 45°.
 - **Hero card.** The hero's flipbook stands upright facing the camera, stretched 1.414x taller, with a soft blob shadow and a capsule of 80 half height and 28 radius. All 96 hero sprites use 1 pixel per unit with the pivot at the feet. The hero's movement logic was not changed.
 - **Crystal trees and rocks.** 8 crystal trees (real T\_Tree\_Crystal picture) and 8 crystal rocks, each a **BP\_Card** (in `/Game/Art/Environment`) with a footprint you bump into.
-- **Ready but not used yet:** crystal enemy animation, muzzle flash and bullet sprite are imported and waiting.
+- **Ready but not used yet:** crystal enemy animation, muzzle flash and bullet sprite are imported and waiting. The enemies and bullet currently use simple 3D shapes instead.
 - **Safety.** Your original level **L\_PixelTest** is unchanged. A full backup from before the changes is in the folder **Backup\_25D\_2026-12-04** next to the project. The setup scripts are in the project's `Tools` folder.
 
-The last round of changes (upright cards, cleanup, real trees) hasn't been watched in Play yet, so give it a check.
+### Combat (added Dec 5, built through the Unreal MCP)
+
+All combat Blueprints are in `/Game/Prototype/Blueprints/Combat`.
+
+- **Health (BPC\_Health).** A reusable health component with damage, a short invincibility window, and "health changed" and "died" events. Used by the hero and every enemy.
+- **Hero (BP\_Hero).** 100 HP. Flashes red when hit. On death he stops shooting, input turns off, and the level reloads after 2 seconds.
+- **Auto-fire.** Every 0.3 s the hero targets the nearest enemy within 900 units, faces it, and fires. While shooting, the shoot idle, walk and run flipbooks replace the normal ones.
+- **Bullet (BP\_Bullet).** A glowing cyan ball, speed 2000, 25 damage, disappears after 2 seconds.
+- **Enemies.** BP\_EnemyBase is the shared parent. It does contact damage every second while touching the hero and dies when its health runs out.
+  - **BP\_Crystal:** 50 HP, 10 damage, normal speed.
+  - **BP\_Shard:** a fast cone, 20 HP, 5 damage.
+- **Pathfinding.** Enemies use the navmesh to chase the hero: up ramps onto the raised centre, around trees, rocks and crystals, and around walls. They steer around each other so they don't jam.
+- **Waves (BP\_WaveManager).** Placed in the level with 6 spawn points. Wave 1 has 5 enemies, each wave adds 3 more, up to 40. The next wave starts 3 seconds after the last enemy dies.
+- **HUD (WBP\_HUD).** A red health bar at the top left and "WAVE N" at the top centre.
+- **Fixes along the way.** BPC\_Health was an Actor instead of a component (fixed). The shoot sprites had their pivot in the middle, which made the hero sink halfway into the floor while shooting (fixed to the feet).
+- **Backups.** `Backup_Combat_2026-12-05` (next to the project) has everything from before the combat work, plus `beforeNav` and `MC_Flipbooks_beforePivotFix` from before the later fixes.
+- **Tested:** a play run reached wave 4 with no errors. Enemies reached the hero on the raised centre, and he took damage and killed them. **Not tested yet:** big late waves (do enemies pile up on one ramp?), the hero dying and the level reloading, and fine-tuning of numbers.
 
 ## Not built yet
 
-The prototype guide explains how to build these, but they don't exist in SoulPainCollector yet:
+These don't exist in SoulPainCollector yet:
 
-- **Enemy** (BP\_Crystal): chases the hero, takes damage, dies.
-- **Bullets** (BP\_Bullet): auto-aim and auto-fire from the hero.
-- **Spawner** (wave logic in GM\_Prototype): 5 enemies, then 3 more each wave, up to 40.
+- **Collecting:** enemies don't drop souls or anything else yet, and there are no upgrades.
+- **Touch controls:** movement is still keyboard and gamepad only; there's no on-screen joystick yet.
+- **Game over screen:** death just reloads the level.
+- **Enemy art:** enemies and bullets are 3D placeholder shapes, not the pixel crystal enemy, bullet sprite and muzzle flash.
 - **Phone build:** nothing has been tested on Android or iPhone.
 - **Bigger features:** Ship Designer, ship battles, story, skill trees, gun upgrades, outfits and menus are design ideas only.
-- **Code repo:** the GitHub repo has only a README; the Unreal project isn't in it.
+- **Code repo:** the Unreal project is on GitHub (main branch). Everything above, including combat and navmesh pathfinding, is in the "Test 1" commit.
 
 ## What's next
 
-- [ ] Press Play in L\_World25D and check the hero, walls and trees look right (send a screenshot if not).
-- [ ] Build the bullet, using the imported bullet sprite and muzzle flash (see the prototype guide).
-- [ ] Build the crystal enemy as a sprite card, using the crystal enemy animation (see the prototype guide).
-- [ ] Add the wave spawner (see the prototype guide).
+- [x] Build the bullet, the crystal enemy and the wave spawner.
+- [x] Back up the Unreal project to the GitHub repo.
+- [ ] Play for 5 minutes with the editor in focus. Check waves 6–10, fire rate against enemy health, contact damage, and the hero dying.
+- [ ] Add soul pickups that drop from enemies, move to the hero, and count up on the HUD. Then add upgrades between waves.
+- [ ] Add an on-screen touch joystick for phones.
+- [ ] Swap the placeholder enemy and bullet shapes for the pixel art that's already imported.
+- [ ] Add a game over screen showing the wave reached.
 - [ ] Try a first Android build on your phone (see the prototype guide's last part).
-- [ ] Back up the Unreal project to the GitHub repo, so work is never lost.
