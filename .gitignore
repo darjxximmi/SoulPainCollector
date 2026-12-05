@@ -1,0 +1,7 @@
+Backup_*/
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
