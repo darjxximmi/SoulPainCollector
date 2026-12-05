@@ -1,0 +1,13 @@
+hero comps ['ArrowComponent', 'Camera', 'CapsuleComponent', 'CharacterMovement', 'HeroFlipbook', 'Mesh', 'Muzzle', 'None', 'SpringArm']
+added Shadow StaticMeshComponent
+compiled+saved /Game/Prototype/Blueprints/BP_Hero True
+verify capsule 80.0 28.0
+verify arm 1500.0 <Struct 'Rotator' (0x00000254C22BCD98) {pitch: -45.000000, yaw: 0.000000, roll: 0.000000}>
+verify cam <CameraProjectionMode.ORTHOGRAPHIC: 1> 1600.0
+verify fb <Struct 'Vector' (0x000002554FE9C980) {x: 0.000000, y: 0.000000, z: -80.000000}> <Struct 'Rotator' (0x000002554FE9C998) {pitch: 0.000000, yaw: 90.000000, roll: -45.000000}> NoCollision
+verify shadow True
+card comps ['Art', 'DefaultSceneRoot', 'Footprint', 'None']
+compiled+saved /Game/Art/Environment/BP_Card True
+verify card <Struct 'Rotator' (0x000002552ABE3298) {pitch: 0.000000, yaw: 90.000000, roll: -45.000000}> <Struct 'Vector' (0x0000025541451FF0) {x: 30.000000, y: 30.000000, z: 50.000000}> BlockAll
+BP_Crystal NOT IN PROJECT - skipped []
+BP_Bullet NOT IN PROJECT - skipped []

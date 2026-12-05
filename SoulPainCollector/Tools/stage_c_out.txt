@@ -1,0 +1,25 @@
+source actors 78
+save_map as copy True
+loaded True /Game/Maps/L_World25D.L_World25D
+actor count 78
+postprocess pixelate weight->0 True [('MI_Pixelate', 0.0)]
+floors retextured 2 walls retextured 8
+placed Tree 924 383 20
+placed Tree 609 793 20
+placed Tree -383 924 20
+placed Tree -866 500 20
+placed Tree -924 -383 20
+placed Tree -500 -866 20
+placed Tree 1250 0 20
+placed Tree 324 1207 20
+placed Rock 376 -818 20
+placed Rock 844 -312 20
+placed Rock 1317 606 20
+placed Rock 985 1064 20
+placed Rock -244 1429 20
+placed Rock -772 1227 20
+placed Rock -1183 838 20
+placed Rock -1414 322 20
+trees placed 8 (stand-in rock art) rocks placed 8
+nav rebuild requested
+saved dirty packages True

@@ -1,0 +1,26 @@
+WARN PaperImporterSettings module 'unreal' has no attribute 'PaperImporterSettings'
+exists /Game/Art/Environment/T_Floor_Rock
+exists /Game/Art/Environment/T_Wall_Metal
+SKIP missing source ../../../../../../Users/AumD/Documents/Solo Mobile Game Project/SoulPainCollector/SoulPainCollector/ArtSource/World/T_Tree_Crystal.png
+exists /Game/Art/Environment/T_Rock_Crystal
+exists /Game/Art/FX/T_Bullet
+exists /Game/Art/FX/T_Enemy_Crystal_Sheet
+exists /Game/Art/FX/T_MuzzleFlash_Sheet
+exists /Game/Art/FX/T_Shadow
+hero textures set 12 hero sprites set 96
+sprite /Game/Art/Environment/SPR_Rock_Crystal <Struct 'Vector2D' (0x000002224D589178) {x: 0.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002224D589188) {x: 97.000000, y: 75.000000}>
+sprite /Game/Art/FX/SPR_Bullet <Struct 'Vector2D' (0x000002225E7843F8) {x: 0.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E784408) {x: 16.000000, y: 16.000000}>
+sprite /Game/Art/FX/SPR_Crystal_F0 <Struct 'Vector2D' (0x000002225E7848F8) {x: 0.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E784908) {x: 64.000000, y: 96.000000}>
+sprite /Game/Art/FX/SPR_Crystal_F1 <Struct 'Vector2D' (0x000002225E788278) {x: 64.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E788288) {x: 64.000000, y: 96.000000}>
+sprite /Game/Art/FX/SPR_Crystal_F2 <Struct 'Vector2D' (0x000002225E782D78) {x: 128.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E782D88) {x: 64.000000, y: 96.000000}>
+sprite /Game/Art/FX/SPR_Crystal_F3 <Struct 'Vector2D' (0x000002225E78E3F8) {x: 192.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E78E408) {x: 64.000000, y: 96.000000}>
+flipbook /Game/Art/FX/FB_Crystal 4 8
+sprite /Game/Art/FX/SPR_MuzzleFlash_F0 <Struct 'Vector2D' (0x000002225E7870F8) {x: 0.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E787108) {x: 32.000000, y: 32.000000}>
+sprite /Game/Art/FX/SPR_MuzzleFlash_F1 <Struct 'Vector2D' (0x000002225E782878) {x: 32.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E782888) {x: 32.000000, y: 32.000000}>
+sprite /Game/Art/FX/SPR_MuzzleFlash_F2 <Struct 'Vector2D' (0x000002225E783EF8) {x: 64.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E783F08) {x: 32.000000, y: 32.000000}>
+sprite /Game/Art/FX/SPR_MuzzleFlash_F3 <Struct 'Vector2D' (0x000002225E784178) {x: 96.000000, y: 0.000000}> <Struct 'Vector2D' (0x000002225E784188) {x: 32.000000, y: 32.000000}>
+flipbook /Game/Art/FX/FB_MuzzleFlash 4 20
+M_PixelWorld links True True True True
+MI /Game/Art/Materials/MI_Floor <Object '/Game/Art/Environment/T_Floor_Rock.T_Floor_Rock' (0x00000222974ED800) Class 'Texture2D'>
+MI /Game/Art/Materials/MI_Wall <Object '/Game/Art/Environment/T_Wall_Metal.T_Wall_Metal' (0x00000222974EE400) Class 'Texture2D'>
+M_Shadow links True True True True

@@ -1,0 +1,14 @@
+saved /Game/Prototype/Blueprints/BP_Hero True <BlueprintStatus.BS_UP_TO_DATE: 3>
+saved /Game/Art/Environment/BP_Card True <BlueprintStatus.BS_UP_TO_DATE: 3>
+tree sprite ready 135 292
+M_PixelWorldBox links True True True True True
+reparented MI_Floor -> /Game/Art/Materials/M_PixelWorldBox T_Floor_Rock
+reparented MI_Wall -> /Game/Art/Materials/M_PixelWorldBox T_Wall_Metal
+deleted blockout actors 53
+wall Wall25D_N (2050, 0, 100) (1, 42, 2)
+wall Wall25D_S (-2050, 0, 100) (1, 42, 2)
+wall Wall25D_E (0, 2050, 100) (40, 1, 2)
+wall Wall25D_W (0, -2050, 100) (40, 1, 2)
+cards made upright 16
+PlayerStart moved down to floor height (center platform removed)
+saved True

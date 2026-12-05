@@ -1,0 +1,225 @@
+ASSET /Game/Prototype/Blueprints/GM_Prototype Blueprint
+ASSET /Game/Prototype/Blueprints/BP_Hero Blueprint
+ASSET /Game/Prototype/Input/IA_Move InputAction
+ASSET /Game/Prototype/Input/IMC_Hero InputMappingContext
+ASSET /Game/Art/Environment/BP_Card Blueprint
+ASSET /Game/Materials/MI_Pixelate MaterialInstanceConstant
+ASSET /Game/Materials/M_Enemy Material
+ASSET /Game/Materials/M_Hero Material
+ASSET /Game/Materials/M_Pixelate Material
+ASSET /Game/Materials/M_Ground Material
+ASSET /Game/Materials/M_PixelWorld Material
+ASSET /Game/Meshes/SM_Crystal StaticMesh
+ASSET /Game/Textures/T_GroundRock Texture2D
+ASSET /Game/Textures/T_PixelWorld Texture2D
+ASSET /Game/MC/Flipbooks/Idle/FB_Hero_Idle_Back PaperFlipbook
+ASSET /Game/MC/Flipbooks/Idle/FB_Hero_Idle_Front PaperFlipbook
+ASSET /Game/MC/Flipbooks/Idle/FB_Hero_Idle_Left PaperFlipbook
+ASSET /Game/MC/Flipbooks/Idle/FB_Hero_Idle_Right PaperFlipbook
+ASSET /Game/MC/Flipbooks/Idle/hero_idle_back_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Idle/hero_idle_front_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Idle/hero_idle_left_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Idle/hero_idle_right_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Run/FB_Hero_Run_Back PaperFlipbook
+ASSET /Game/MC/Flipbooks/Run/FB_Hero_Run_Front PaperFlipbook
+ASSET /Game/MC/Flipbooks/Run/FB_Hero_Run_Left PaperFlipbook
+ASSET /Game/MC/Flipbooks/Run/FB_Hero_Run_Right PaperFlipbook
+ASSET /Game/MC/Flipbooks/Run/hero_run_back_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Run/hero_run_front_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Run/hero_run_left_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Run/hero_run_right_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Walk/FB_Hero_Walk_Back PaperFlipbook
+ASSET /Game/MC/Flipbooks/Walk/FB_Hero_Walk_Front PaperFlipbook
+ASSET /Game/MC/Flipbooks/Walk/FB_Hero_Walk_Left PaperFlipbook
+ASSET /Game/MC/Flipbooks/Walk/FB_Hero_Walk_Right PaperFlipbook
+ASSET /Game/MC/Flipbooks/Walk/hero_walk_back_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Walk/hero_walk_left_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Walk/hero_walk_right_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_sheet Texture2D
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_0 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_1 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_2 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_3 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_4 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_5 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_6 PaperSprite
+ASSET /Game/MC/Flipbooks/Walk/WalkFront_7 PaperSprite
+== BP /Game/Prototype/Blueprints/BP_Hero parent: ?
+  COMP None Character 
+  COMP HeroFlipbook PaperFlipbookComponent  loc=<Struct 'Vector' (0x000001899FA6B980) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x000001899FA6B998) {pitch: 0.000000, yaw: 90.000000, roll: -45.000000}> absRot=True
+    flipbook <Object '/Game/MC/Flipbooks/Idle/FB_Hero_Idle_Front.FB_Hero_Idle_Front' (0x000001899F99E0A0) Class 'PaperFlipbook'>
+  COMP Camera CameraComponent  loc=<Struct 'Vector' (0x0000018A20867980) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018A20867998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+    cam <CameraProjectionMode.PERSPECTIVE: 0> 1600.0
+  COMP Camera CameraComponent  loc=<Struct 'Vector' (0x0000018A20867980) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018A20867998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+    cam <CameraProjectionMode.PERSPECTIVE: 0> 1600.0
+  COMP SpringArm SpringArmComponent  loc=<Struct 'Vector' (0x000001899FAB2980) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x000001899FAB2998) {pitch: -45.000000, yaw: 0.000000, roll: 0.000000}> absRot=True
+    arm 4000.0 False
+  COMP Muzzle ArrowComponent  loc=<Struct 'Vector' (0x0000018985140880) {x: 70.000000, y: 0.000000, z: 20.000000}> rot=<Struct 'Rotator' (0x0000018985140898) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+  COMP Mesh SkeletalMeshComponent  loc=<Struct 'Vector' (0x0000018A20D60180) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018A20D60198) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+  COMP CapsuleComponent CapsuleComponent  loc=<Struct 'Vector' (0x0000018985143980) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018985143998) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+    capsule 155.0 50.0
+  COMP ArrowComponent ArrowComponent  loc=<Struct 'Vector' (0x0000018985144080) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018985144098) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+  COMP CharacterMovement CharacterMovementComponent 
+== BP /Game/Prototype/Blueprints/GM_Prototype parent: ?
+  COMP None GameModeBase 
+  COMP DefaultSceneRoot SceneComponent  loc=<Struct 'Vector' (0x00000189A5A4E580) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x00000189A5A4E598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+== BP /Game/Art/Environment/BP_Card parent: ?
+  COMP None Actor 
+  COMP DefaultSceneRoot SceneComponent  loc=<Struct 'Vector' (0x00000189A5A4D680) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x00000189A5A4D698) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}> absRot=False
+  COMP Footprint BoxComponent  loc=<Struct 'Vector' (0x0000018985147180) {x: 0.000000, y: 0.000000, z: 50.000000}> rot=<Struct 'Rotator' (0x0000018985147198) {pitch: -0.000000, yaw: -0.000000, roll: -0.000000}> absRot=False
+  COMP Footprint BoxComponent  loc=<Struct 'Vector' (0x0000018985147180) {x: 0.000000, y: 0.000000, z: 50.000000}> rot=<Struct 'Rotator' (0x0000018985147198) {pitch: -0.000000, yaw: -0.000000, roll: -0.000000}> absRot=False
+  COMP Art PaperSpriteComponent  loc=<Struct 'Vector' (0x0000018985147880) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018985147898) {pitch: 0.000000, yaw: 90.000000, roll: 45.000000}> absRot=True
+  COMP Art PaperSpriteComponent  loc=<Struct 'Vector' (0x0000018985147880) {x: 0.000000, y: 0.000000, z: 0.000000}> rot=<Struct 'Rotator' (0x0000018985147898) {pitch: 0.000000, yaw: 90.000000, roll: 45.000000}> absRot=True
+GM default pawn <Object '/Game/Prototype/Blueprints/BP_Hero.BP_Hero_C' (0x000001899FF03100) Class 'BlueprintGeneratedClass'>
+Paper2DSettings None
+hero sprites 96
+   pixels_per_unreal_unit 1.0
+   pivot_mode <SpritePivotMode.CENTER_CENTER: 4>
+   source_texture <Object '/Game/MC/Flipbooks/Idle/hero_idle_back_sheet.hero_idle_back_sheet' (0x0000018A209EBA00) Class 'Texture2D'>
+   default_material <Object '/Paper2D/MaskedUnlitSpriteMaterial.MaskedUnlitSpriteMaterial' (0x00000189EB42E000) Class 'MaterialInstanceConstant'>
+ACTOR WorldDataLayers WorldDataLayers <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> WorldDataLayers
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372888211 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 200.000000, y: -500.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 4.000001, y: 4.000000, z: 2.000000}> SM_Ramp10
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['M_Ground']
+ACTOR NavMeshBoundsVolume_UAID_F02F74551BF5259002_1889808071 NavMeshBoundsVolume <Struct 'Vector' (0x0000018995A73210) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 1.000000, y: 1.000000, z: 1.000000}> NavMeshBoundsVolume
+ACTOR StaticMeshActor_20 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1200.000069, y: 1799.999973, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp5
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1896372809 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 630.000000, y: 590.000000, z: 120.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> Cube3
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_UAID_025041000001BC6A02_1191229527 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -200.000000, y: -200.000014, z: -100.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.500000, y: 6.500000, z: 2.000000}> SM_QuarterCylinder11
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372899222 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -500.000000, y: -200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 4.000001, y: 4.000000, z: 2.000000}> SM_Ramp9
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_23 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1500.000024, y: 1199.999951, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 6.000000, y: 3.000000, z: 2.000000}> SM_Cube10
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_43 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1900.000041, y: 1899.999941, z: 200.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 1.000000, y: 38.000000, z: 2.000000}> SM_Cube18
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_UAID_025041000001BC6A02_1191237535 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 200.000000, y: 209.999986, z: -100.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.500000, y: 6.500000, z: 2.000000}> SM_QuarterCylinder9
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1924223813 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -817.151629, y: 679.639843, z: 56.476562}> <Struct 'Vector' (0x0000018995A73210) {x: 0.750000, y: 1.000000, z: 0.750000}> Cube7
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_22 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1500.000046, y: 1499.999951, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder3
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_0 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 0.000000, y: 0.000000, z: 1400.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 400.000000, y: 400.000000, z: 400.000000}> SM_SkySphere
+   sm <Object '/Engine/EngineSky/SM_SkySphere.SM_SkySphere' (0x00000189E1233000) Class 'StaticMesh'> ['M_SimpleSkyDome']
+ACTOR StaticMeshActor_11 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1999.999961, y: 1800.000036, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 2.000000, y: 36.000000, z: 2.000000}> SM_Cube5
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR SkyAtmosphere_0 SkyAtmosphere <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 500.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> SkyAtmosphere
+ACTOR StaticMeshActor_4 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1500.000034, y: -1199.999976, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 6.000000, y: 3.000000, z: 2.000000}> SM_Cube
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR WorldPartitionMiniMap_0 WorldPartitionMiniMap <Struct 'Vector' (0x0000018995A71FF0) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73A80) {x: 1.000000, y: 1.000000, z: 1.000000}> WorldPartitionMiniMap0
+ACTOR PlayerStart_0 PlayerStart <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 300.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> PlayerStart
+ACTOR StaticMeshActor_61 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1899.999995, y: -10.000059, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 5.000005, y: 5.000005, z: 4.000000}> SM_Cylinder2
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372893215 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -200.000000, y: -200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 7.000001, y: 4.000000, z: 2.000000}> SM_Cube13
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_65 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -9.999949, y: 1899.999987, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 5.000000, y: 5.000000, z: 4.000000}> SM_Cylinder6
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1888037808 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 10.000000, y: 580.000000, z: 260.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 0.500000, y: 1.000000, z: 1.000000}> Cube2
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_15 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1799.999973, y: -1200.000071, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp3
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_19 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1199.999959, y: -1500.000042, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp4
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_63 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1900.000005, y: -9.999966, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 5.000000, y: 5.000000, z: 4.000000}> SM_Cylinder4
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1942297815 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -417.151629, y: -1120.360157, z: 56.476562}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> Cube9
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_27 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1499.999968, y: 1500.000045, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder4
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372896218 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 200.000000, y: 200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Cube14
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_6 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1200.000049, y: -1799.999983, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_17 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1499.999959, y: -1500.000056, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder2
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1903880810 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 1422.848371, y: -530.360157, z: 76.476562}> <Struct 'Vector' (0x0000018995A73210) {x: 0.750000, y: 0.750000, z: 1.000000}> Cube4
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_7 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1500.000034, y: -1199.999976, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp2
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_29 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1199.999968, y: 1500.000017, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp8
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_10 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1800.000039, y: 1799.999944, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 2.000000, y: 36.000000, z: 2.000000}> SM_Cube4
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372897219 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -200.000000, y: 500.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 4.000000, y: 4.000000, z: 2.000000}> SM_Ramp12
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_44 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1999.999959, y: 1900.000036, z: 200.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 1.000000, y: 38.000000, z: 2.000000}> SM_Cube19
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_26 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1499.999997, y: 1200.000045, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 3.000000, z: 2.000000}> SM_Cube11
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372895217 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 200.000000, y: 200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder5
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_9 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -2000.000044, y: 1999.999939, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 2.000000, y: 40.000000, z: 2.000000}> SM_Cube3
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_21 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1200.000046, y: 1499.999973, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 3.000000, z: 2.000000}> SM_Cube9
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_66 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -9.999949, y: 1899.999987, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 5.000000, y: 5.000000, z: 4.000000}> SM_Cylinder7
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR Floor_0 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 6.000000, z: 1.000000}> Floor
+   sm <Object '/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor' (0x0000018A20D0A000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_8 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1999.999951, y: -1800.000061, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 2.000000, y: 40.000000, z: 2.000000}> SM_Cube2
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372898220 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -200.000000, y: 200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder7
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_16 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1499.999973, y: -1200.000056, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 3.000000, z: 2.000000}> SM_Cube7
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR RecastNavMesh_UAID_F02F74551BF5259002-Default RecastNavMesh <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> RecastNavMesh-Default
+ACTOR StaticMeshActor_14 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1500.000041, y: -1499.999976, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372891213 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -200.000000, y: -200.000014, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder8
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_12 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1200.000041, y: -1499.999983, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 3.000000, z: 2.000000}> SM_Cube6
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE121B03_1670223523 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 100.000000, y: -1190.000000, z: 250.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> SM_Crystal2
+   sm <Object '/Game/Meshes/SM_Crystal.SM_Crystal' (0x0000018A20D0C800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR DirectionalLight_0 DirectionalLight <Struct 'Vector' (0x0000018995A71FF0) {x: 0.000000, y: 0.000000, z: 400.000000}> <Struct 'Vector' (0x0000018995A73A80) {x: 1.000000, y: 1.000000, z: 1.000000}> DirectionalLight
+ACTOR StaticMeshActor_UAID_025041000001BC6A02_1191233531 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 200.000000, y: -200.000014, z: -100.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.500000, y: 6.500000, z: 2.000000}> SM_QuarterCylinder12
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_025041000001BC6A02_1191224522 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 200.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 7.000000, y: 7.000000, z: 0.100000}> SM_Cylinder
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cylinder.SM_Cylinder' (0x0000018A28BC4800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_45 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -2000.000044, y: 1999.999939, z: 200.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 1.000000, y: 40.000000, z: 2.000000}> SM_Cube20
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372892214 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 200.000000, y: -200.000014, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 6.000000, z: 2.000000}> SM_QuarterCylinder6
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_24 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -1500.000024, y: 1199.999951, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp6
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372891212 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -200.000000, y: -200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Cube15
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_UAID_4CD577950BCE2A1B03_1302083735 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 10.000000, y: 0.000000, z: 20.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 45.000014, y: 45.000000, z: 1.523810}> Plane
+   sm <Object '/Engine/BasicShapes/Plane.Plane' (0x0000018A105B8800) Class 'StaticMesh'> ['M_PixelWorld']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1917226812 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -1077.151629, y: -0.360157, z: 76.476562}> <Struct 'Vector' (0x0000018995A73210) {x: 0.500000, y: 1.000000, z: 1.000000}> Cube6
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1913618811 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 1432.848371, y: -10.360157, z: 76.476562}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> Cube5
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_68 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: -9.999949, y: -1900.000013, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 5.000000, y: 5.000000, z: 4.000000}> SM_Cylinder9
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_64 StaticMeshActor <Struct 'Vector' (0x0000018995A73210) {x: 1900.000005, y: -9.999966, z: 0.000000}> <Struct 'Vector' (0x0000018995A71FF0) {x: 5.000000, y: 5.000000, z: 4.000000}> SM_Cylinder5
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_4CD577950BCE121B03_1682215524 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -860.000000, y: -680.000000, z: 250.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> SM_Crystal3
+   sm <Object '/Game/Meshes/SM_Crystal.SM_Crystal' (0x0000018A20D0C800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372894216 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 500.000000, y: 200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 4.000001, y: 4.000000, z: 2.000000}> SM_Ramp11
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_UAID_4CD577950BCE0E1B03_1821595807 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 360.000000, y: 10.000000, z: 260.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 0.750000, z: 1.000000}> Cube
+   sm <Object '/Engine/BasicShapes/Cube.Cube' (0x0000018A105B6800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR ExponentialHeightFog_0 ExponentialHeightFog <Struct 'Vector' (0x0000018995A71FF0) {x: -5600.000000, y: -50.000000, z: -6850.000000}> <Struct 'Vector' (0x0000018995A73A80) {x: 1.000000, y: 1.000000, z: 1.000000}> ExponentialHeightFog
+ACTOR SkyLight_0 SkyLight <Struct 'Vector' (0x00000189958E3710) {x: 0.000000, y: 0.000000, z: 600.000000}> <Struct 'Vector' (0x0000018A1E1A8C40) {x: 1.000000, y: 1.000000, z: 1.000000}> SkyLight
+ACTOR StaticMeshActor_42 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -1999.999949, y: -1900.000061, z: 200.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 40.000000, z: 2.000000}> SM_Cube17
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_18 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -1199.999959, y: -1500.000042, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 3.000000, z: 2.000000}> SM_Cube8
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_28 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 1199.999968, y: 1500.000017, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 6.000000, y: 3.000000, z: 2.000000}> SM_Cube12
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_F02F74551BF5689602_1372898221 StaticMeshActor <Struct 'Vector' (0x00000189958E3710) {x: -500.000000, y: -200.000000, z: 0.000000}> <Struct 'Vector' (0x0000018A1E1A8C40) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Cube16
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube' (0x0000018A28BC4000) Class 'StaticMesh'> ['M_Ground']
+ACTOR StaticMeshActor_62 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -1899.999995, y: -10.000059, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 5.000005, y: 5.000005, z: 4.000000}> SM_Cylinder3
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_67 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: -9.999949, y: -1900.000013, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 5.000000, y: 5.000000, z: 4.000000}> SM_Cylinder8
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR PostProcessVolume_UAID_4CD577950BCE0F1B03_1930550993 PostProcessVolume <Struct 'Vector' (0x0000018A1E1A8C40) {x: -310.000000, y: -110.000000, z: 750.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> PostProcessVolume
+   pp blendables [{weight: 1.000000, object: "/Script/Engine.MaterialInstanceConstant'/Game/Materials/MI_Pixelate.MI_Pixelate'"}]
+ACTOR StaticMeshActor_UAID_4CD577950BCE121B03_1582615522 StaticMeshActor <Struct 'Vector' (0x00000189958E3710) {x: 730.000000, y: -620.000000, z: 250.000000}> <Struct 'Vector' (0x0000018A1E1A8C40) {x: 1.000000, y: 1.000000, z: 1.000000}> SM_Crystal
+   sm <Object '/Game/Meshes/SM_Crystal.SM_Crystal' (0x0000018A20D0C800) Class 'StaticMesh'> ['M_Enemy']
+ACTOR StaticMeshActor_25 StaticMeshActor <Struct 'Vector' (0x0000018A1E1A8C40) {x: 1799.999997, y: 1200.000076, z: 0.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 3.000000, y: 4.000000, z: 2.000000}> SM_Ramp7
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_Ramp.SM_Ramp' (0x0000018A28BC3000) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR StaticMeshActor_UAID_025041000001BC6A02_1191228526 StaticMeshActor <Struct 'Vector' (0x00000189958E3710) {x: -199.999966, y: 209.999986, z: -100.000000}> <Struct 'Vector' (0x0000018A1E1A8C40) {x: 6.500000, y: 6.500000, z: 2.000000}> SM_QuarterCylinder10
+   sm <Object '/Game/LevelPrototyping/Meshes/SM_QuarterCylinder.SM_QuarterCylinder' (0x0000018A28BC3800) Class 'StaticMesh'> ['MI_Colorway']
+ACTOR VolumetricCloud_0 VolumetricCloud <Struct 'Vector' (0x0000018A1E1A8C40) {x: 0.000000, y: 0.000000, z: 700.000000}> <Struct 'Vector' (0x0000018995A73210) {x: 1.000000, y: 1.000000, z: 1.000000}> VolumetricCloud

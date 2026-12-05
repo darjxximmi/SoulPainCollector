@@ -1,0 +1,14 @@
+BP /Game/Prototype/Blueprints/BP_Hero status <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP /Game/Art/Environment/BP_Card status <BlueprintStatus.BS_UP_TO_DATE: 3>
+BP /Game/Prototype/Blueprints/GM_Prototype status <BlueprintStatus.BS_UP_TO_DATE: 3>
+asset /Game/Art/Materials/M_PixelWorld OK
+asset /Game/Art/Materials/M_Shadow OK
+asset /Game/Art/Materials/MI_Floor OK
+asset /Game/Art/Materials/MI_Wall OK
+asset /Game/Art/FX/FB_Crystal OK
+asset /Game/Art/FX/FB_MuzzleFlash OK
+asset /Game/Art/FX/SPR_Bullet OK
+asset /Game/Art/Environment/SPR_Rock_Crystal OK
+level actors 94 cards 16
+ card Card_Tree_04 SPR_Rock_Crystal <Struct 'Rotator' (0x000001A422CE3998) {pitch: 0.000000, yaw: 90.000000, roll: -45.000000}> <Struct 'Vector' (0x000001A412199F50) {x: 40.000000, y: 40.000000, z: 50.000000}>
+ card Card_Tree_02 SPR_Rock_Crystal <Struct 'Rotator' (0x000001A422CE4E98) {pitch: 0.000000, yaw: 90.000000, roll: -45.000000}> <Struct 'Vector' (0x000001A412199F50) {x: 40.000000, y: 40.000000, z: 50.000000}>
