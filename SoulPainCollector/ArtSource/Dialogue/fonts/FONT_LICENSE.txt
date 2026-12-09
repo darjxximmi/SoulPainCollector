@@ -1,0 +1,3 @@
+Jersey 10 by The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey).
+Licensed under the SIL Open Font License 1.1 (https://openfontlicense.org): free to use, embed and ship in commercial games.
+Keep this note with the font if you redistribute the .ttf file itself.
