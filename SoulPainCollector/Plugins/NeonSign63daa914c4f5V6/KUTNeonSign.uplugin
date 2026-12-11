@@ -1,0 +1,40 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Neon Sign Lite",
+	"Description": "Type text and get a glowing neon sign: real tube geometry with a glass tube, 4 lettering styles, colour and brightness, and light patterns (steady, flicker on, blink, broken letter, type on). Turn it on and off from Blueprint or Sequencer. Free. The full version is Neon Tube FX.",
+	"Category": "Rendering",
+	"CreatedBy": "KATSU UE Tools",
+	"CreatedByURL": "",
+	"DocsURL": "https://drive.google.com/file/d/18j3mEGRek9PW71tjoH-V2Bej8lX5PDNX/view",
+	"MarketplaceURL": "",
+	"SupportURL": "mailto:katsu.ue.tools@gmail.com",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": true,
+	"Installed": true,
+	"Modules": [
+		{
+			"Name": "KUTNeonSign",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		},
+		{
+			"Name": "KUTNeonSignEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ProceduralMeshComponent",
+			"Enabled": true
+		}
+	]
+}

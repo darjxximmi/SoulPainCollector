@@ -78,6 +78,7 @@ python Tools/bp_render.py <out dir> [graph id ...]
 - `col` is the column. Nodes in one column stack top to bottom, so the layout reads left to right like an auto-arranged graph.
 - `subtitle` prints small grey text at the bottom of the node, for a value or a target, for example `Glow` or `2.2, looping`.
 - A graph with more than 4 columns is split into parts, so each image stays about 950 px wide and the text stays readable in the doc. The caption gets "(part N of M)".
+- A wire that leaves a part ends in a short dashed stub with a `to part N` tag. The next part shows the same wire with a `from part N` tag. No pin is left looking empty at a split.
 - Add the PNG with `artifact_media {action:"import_image", path: ...}` and keep the caption under it. A doc takes at most 10 image imports per run, so plan the images for a guide in batches of 10.
 - Write the PNGs to the system temp folder, not into the project.
 

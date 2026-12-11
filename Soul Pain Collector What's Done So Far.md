@@ -1,10 +1,14 @@
 # Soul Pain Collector: What's Done So Far
 
-Updated Dec 6, 2026 · @AD
+Updated Dec 11, 2026 · @AD
 
 ## At a glance
 
 Soul Pain Collector has a design doc, six beginner guides, dialogue box art with character portraits, a full set of pixel-art hero animations, and a first playable 2.5D combat loop in your Unreal project. Press Play in **L\_World25D**: the hero auto-shoots the nearest enemy, crystal and shard enemies come in waves and path around obstacles and up ramps to reach him, and there's a health bar and wave counter. It has been played up to wave 4 in a test run.
+
+**New on Dec 10:** only 5 waves play now, and then the **Cosmic Deity boss** walks in. It walks (never runs), telegraphs each attack with a magic circle, and cycles through 5 ranged patterns: single aimed shots, a fan, a ring, a spiral and homing seekers. Below half health it gets faster and meaner. It was playtested in the editor from wave start to boss death.
+
+**New on Dec 11:** a new level, **L\_GreelTown**, built from your concept-art map. It is a 900 m night road (about 90 s to walk) from a neon wild-west town, past 3 red combat circles, through a crystal forest, to a gothic cathedral where the Cosmic Deity boss waits. Scene 1 plays at the start, scene 2 after circle 3, scene 3 at the cathedral and scene 4 after the boss.
 
 The game itself: a 2.5D pixel-art mobile shooter for iPhone and Android, "Pokemon meets Diablo" (top-down overworld plus hordes of cosmic enemies). One hero, guns only, a Ship Designer, and a story about heartbreak and violence. The goal is a full app store release.
 
@@ -78,12 +82,64 @@ All combat Blueprints are in `/Game/Prototype/Blueprints/Combat`.
   - **BP\_Crystal:** 50 HP, 10 damage, normal speed.
   - **BP\_Shard:** a fast cone, 20 HP, 5 damage.
 - **Pathfinding.** Enemies use the navmesh to chase the hero: up ramps onto the raised centre, around trees, rocks and crystals, and around walls. They steer around each other so they don't jam.
-- **Waves (BP\_WaveManager).** Placed in the level with 6 spawn points. Wave 1 has 5 enemies, each wave adds 3 more, up to 40. The next wave starts 3 seconds after the last enemy dies.
+- **Waves (BP\_WaveManager).** Placed in the level with 6 spawn points. Wave 1 has 5 enemies, each wave adds 3 more, up to 40. The next wave starts 3 seconds after the last enemy dies. Since Dec 10 only 5 waves play (MaxWaves, which you can change on the WaveManager in the level); after wave 5 the Cosmic Deity boss appears instead of wave 6.
 - **HUD (WBP\_HUD).** A red health bar at the top left and "WAVE N" at the top centre.
 - **Fixes along the way.** BPC\_Health was an Actor instead of a component (fixed). The shoot sprites had their pivot in the middle, which made the hero sink halfway into the floor while shooting (fixed to the feet).
 - **Backups.** `Backup_Combat_2026-12-05` (next to the project) has everything from before the combat work, plus `beforeNav` and `MC_Flipbooks_beforePivotFix` from before the later fixes.
 - **On-screen joystick.** A one-stick touch interface (**TI\_OneStick** in `/Game/Prototype/Input`) is set as the project's Default Touch Interface. It feeds the gamepad left stick, which IMC\_Hero maps to IA\_Move. *Always Show Touch Interface* and *Use Mouse for Touch* are on, so you can drag it with the mouse in Play on PC.
 - **Tested:** a play run reached wave 4 with no errors. Enemies reached the hero on the raised centre, and he took damage and killed them. **Not tested yet:** big late waves (do enemies pile up on one ramp?), the hero dying and the level reloading, and fine-tuning of numbers.
+
+### Boss fight: the Cosmic Deity (added Dec 10, built through the Unreal MCP)
+
+The boss Blueprints are in `/Game/Prototype/Blueprints/Combat/Boss`. The art is in `/Game/Art/Boss/CosmicDeity`.
+
+- **Art.** Your Cosmic Deity pixel sheets (idle, walk and cast, each in front, left, back and right) became 12 flipbooks with 96 sprites, pixel-sharp, pivot at the feet. Source sheets are in `ArtSource\Characters\CosmicDeity`. The run sheets were left out on purpose, because the deity only walks.
+- **Boss (BP\_CosmicDeityBoss).** 1200 HP (lowered from 3000 after your first play), uses BPC\_Health and the Enemy tag, so the hero's auto-fire targets it. It walks at 140 speed to keep about 550 units from the hero and strafes around him between attacks. It faces where it walks, or the hero when standing, and plays the cast animation while attacking. It flashes red when hit.
+- **Attack rhythm.** Each attack starts with a magic circle under the boss and a purple glow for 0.75 s (the telegraph), then a burst, then a 1.7 s rest. The order is fixed: aimed shot, fan, ring, seeker, spiral, fan, aimed shot, ring, then it repeats.
+- **Phase 2.** Below 50% health a burst of magic plays, it walks faster (190), shoots 25% faster, telegraphs in 0.45 s, rests only 1 s, and the spiral gets a 4th arm.
+- **Death.** It stops, all its orbs vanish, a magic burst plays, and it disappears after 1.2 s. The screen shows "THE COSMIC DEITY HAS FALLEN".
+- **Orbs (BP\_DeityOrb).** Magenta energy balls, 10 damage to the hero, pass through walls, gone after 5 s. Seekers are bigger gold orbs that curve toward the hero.
+- **Dialogue.** The boss waits while a dialogue box is open, just like the waves. The dialogue box itself was not changed.
+- **Backup.** `Backup_Boss_2026-12-10` (next to the project) has everything from before the boss work.
+- **Tested:** wave 1 to boss spawn, every pattern firing, orbs hurting the hero, the hero hurting the boss, phase 2 and the death, with no Blueprint errors. **Not tested yet:** how it feels with you playing and dodging, and whether 1200 HP feels right.
+
+| Pattern | Kind | What it does |
+| --- | --- | --- |
+| Aimed shot | Single | 3 fast orbs, one after another, straight at the hero |
+| Fan | Multi | 3 waves of 7 orbs in a 72° cone, each wave shifted so the gaps move |
+| Ring | Multi | 3 rings of 16 orbs in every direction, each ring turned half a step |
+| Spiral | Multi | 3 arms (4 in phase 2) that rotate as they fire, 30 shots |
+| Seeker | Single | 2 slow gold orbs that home in on the hero |
+
+### Story scenes during the fight (added Dec 10, built through the Unreal MCP)
+
+The four prologue scenes (`/Game/UI/Dialogue/Data/DT_Prologue_Scene1`–`4`) now play at set points in **L\_World25D**:
+
+| Scene | When it plays | Started by |
+| --- | --- | --- |
+| Scene 1 | When the level starts (as before) | **Trig\_Scene1**, Play On Start |
+| Scene 2 | When wave 3 is cleared | **Trig\_Scene2**, from BP\_WaveManager |
+| Scene 3 | When wave 5 (the last wave) is cleared, right before the boss walks in | **Trig\_Scene3**, from BP\_WaveManager |
+| Scene 4 | When the boss dies **or** when the hero loses the boss fight | **Trig\_Scene4**, from BP\_WaveManager |
+
+- **New triggers.** Trig\_Scene2, Trig\_Scene3 and Trig\_Scene4 are BP\_DialogueTrigger\_NEW actors placed above the arena. Play On Start is off and their trigger box doesn't react to the hero, so only the wave manager starts them. BP\_DialogueTrigger\_NEW itself was not changed.
+- **BP\_WaveManager.** New instance-editable settings: Scene2Trigger, Scene3Trigger, Scene4Trigger and Scene2AfterWave (3). When a wave is cleared, CheckStoryScene plays scene 2 after wave 3, or scene 3 after the last wave. The next wave, or the boss, waits until the dialogue is closed. When the boss dies, BossDefeated plays scene 4.
+- **Losing to the boss.** When the boss spawns, the wave manager sets the hero's health component to "defer death". If the hero's HP then hits 0, the hero doesn't die and reload. The health component sends a new **OnDefeated** event instead, and scene 4 plays. BP\_Hero was not changed.
+- **After scene 4.** If the hero lost, the level reloads so you can try again. If the boss was beaten, "PROLOGUE COMPLETE" shows. This is a placeholder until we know what comes next.
+- **BPC\_Health.** New: a bDeferDeath setting (off by default, so every other enemy and the hero during the waves die as before) and the OnDefeated dispatcher.
+- **Backup.** `SoulPainCollector\Backup_Scenes_2026-12-10` has BP\_WaveManager, BPC\_Health and the level from before this work.
+- **Tested in Play:** scene 2 after a cleared wave, scene 3 after the last wave, and scene 4 when the hero lost to the boss (no reload behind it). For the tests the wave numbers were set lower and the start dialogue was skipped; all of that was set back afterwards. **Not tested:** scene 4 after beating the boss (it uses the same path), and the full run with the real wave numbers while you click through the dialogue.
+
+### Greel Town level (Dec 11)
+
+- **Level:** `/Game/Maps/L_GreelTown`. Same camera, hero and dialogue setup as L\_World25D. About 2,590 actors in folders under `GreelTown` (Town, Circles, Market, Forest, Cathedral, Backdrop, Lights, Billboards, Signs, Collision, Gameplay).
+- **Walkable area:** only the road and the red circles. 497 hidden walls (folder `GreelTown/Collision`) keep the player on them. The navmesh covers the whole route.
+- **Look:** night lighting (blue moon light, purple sky light and fog, bloom), glowing road dashes, two neon **GREEL TOWN** signs (pink and cyan) and two flickering billboards. The billboards use the Cosmic Deity portraits for now: swap the texture in `MI_GT_Billboard_A/_B` when Greel's portrait exists.
+- **New Blueprints** in `/Game/Prototype/Blueprints/GreelTown`: **BP\_GreelEncounter** (one per circle; closes the gates when you step in, runs 4 waves of 3 to 6 crystal or shard enemies, then opens the gates and can start a scene) and **BP\_GreelBossArena** (closes the cathedral gate, plays scene 3, spawns the boss, plays scene 4, reloads the level if you lose).
+- **Waves (changed Dec 11):** 5 waves in all, counted 1 to 5 on the HUD across the map. Circle 1 = wave 1, circle 2 = wave 2, circle 3 = waves 3 and 4 (then scene 2), cathedral = scene 3, then wave 5, then the boss. Each circle's `Wave` (start number) and `NumWaves` (end number) are set on the placed actor. A hidden **WaveCounter** (`BP_GreelWaveCounter`, a child of BP\_WaveManager with its wave logic turned off) feeds the HUD. The boss arena's `PreWave` points at **Encounter\_Cathedral**, so the boss waits until wave 5 is cleared. Tested in Play: circle 3 ran waves 3 and 4, the cathedral ran wave 5 and then the boss came. Backup: `Backup_Waves_2026-12-11`.
+- **Materials and meshes:** `/Game/GreelTown/Materials` and `/Game/GreelTown/Meshes`.
+- **Tested in Play:** scene 1 at the start; circle 1 ran all 4 waves and opened; the boss spawned at the cathedral. **Not tested:** a full run from start to scene 4 with you clicking through the dialogue.
+- **Backup:** `Backup_GreelTown_2026-12-10` next to the project.
 
 ### Dialogue box (in progress, Dec 6)
 
@@ -101,7 +157,7 @@ These don't exist in SoulPainCollector yet:
 - **Collecting:** enemies don't drop souls or anything else yet, and there are no upgrades.
 - **Game over screen:** death just reloads the level.
 - **Enemy art:** enemies and bullets are 3D placeholder shapes, not the pixel crystal enemy, bullet sprite and muzzle flash.
-- **Dialogue box:** WBP\_DialogueBox has its layout and animations, but its logic (typewriter, tap to continue) and BP\_DialogueTrigger aren't built yet.
+- **Dialogue box:** you finished it and it works (Dec 10); the boss work did not touch it.
 - **Phone build:** nothing has been tested on Android or iPhone.
 - **Bigger features:** Ship Designer, ship battles, story, skill trees, gun upgrades, outfits and menus are design ideas only.
 - **Code repo:** the Unreal project is on GitHub (main branch). Everything above, including combat and navmesh pathfinding, is in the "Test 1" commit.
@@ -112,8 +168,11 @@ These don't exist in SoulPainCollector yet:
 - [x] Back up the Unreal project to the GitHub repo.
 - [x] Name the cast and answer the main story questions (Damien, Herox, Greel, Driya, 15 deities, 10 Herox bosses).
 - [ ] Answer what's still open in the story outline (Herox's leader, Anka's fate, which deities get full chapters, the Herox bosses' names).
-- [ ] Build the animated dialogue box with the [dialogue guide](https://claude.ai/artifact/B4onzcih9MoBSYwqCbAQbT) (portraits, name plate, typewriter, lines in a data table). The art is already in `ArtSource\Dialogue` on your PC.
-- [ ] Turn the wave manager into story encounters (start in a zone, set waves, open the way when cleared).
+- [x] Build the animated dialogue box with the [dialogue guide](https://claude.ai/artifact/B4onzcih9MoBSYwqCbAQbT) (portraits, name plate, typewriter, lines in a data table). The art is already in `ArtSource\Dialogue` on your PC.
+- [x] Turn the wave manager into story encounters (start in a zone, set waves, open the way when cleared). Done in L\_GreelTown.
+- [ ] Play L\_GreelTown start to finish and tune wave sizes, walk time and the boss.
+- [ ] Paint a Greel portrait for the billboards.
+- [ ] Commit L\_GreelTown and its Blueprints to GitHub.
 - [ ] Play for 5 minutes with the editor in focus. Check waves 6–10, fire rate against enemy health, contact damage, and the hero dying.
 - [ ] Add soul pickups and infusion with a pain effect (prologue beat P7). Then add upgrades.
 - [x] Add an on-screen touch joystick (TI\_OneStick).
@@ -122,3 +181,9 @@ These don't exist in SoulPainCollector yet:
 - [ ] Swap the placeholder enemy and bullet shapes for the pixel art that's already imported.
 - [ ] Add a game over screen showing the wave reached.
 - [ ] Try a first Android build on your phone (see the prototype guide's last part).
+- [ ] Play the boss fight yourself and tune it: boss HP (1200), orb damage (10), rest time between attacks.
+- [x] Play scenes 2, 3 and 4 after wave 3, after wave 5 and after the boss fight (win or lose).
+- [ ] Save the level (File → Save Current Level) so the three new scene triggers and the wave manager links are kept.
+- [ ] Decide what happens after scene 4 (next level, a cutscene, the title card).
+- [ ] Add a boss health bar to the HUD.
+- [ ] Commit the boss work (Boss folder, CosmicDeity art, BP\_WaveManager) to GitHub.
